@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GroupHub - Premium Professional Services</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="logo-icon">◆</div>
+                <h1>GroupHub</h1>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active" data-page="home">Home</a>
+                <a href="#services" class="nav-link" data-page="services">Services</a>
+                <a href="#store" class="nav-link" data-page="store">Store</a>
+                <a href="#apply" class="nav-link" data-page="apply">Apply</a>
+                <a href="#about" class="nav-link" data-page="about">About</a>
+                <a href="#admin" class="nav-link" data-page="admin">Admin</a>
+                <button class="cart-toggle" onclick="toggleCart()">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Floating Cart Sidebar -->
+    <aside class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items-container" id="cart-items-sidebar">
+            <div class="empty-cart-message">Your cart is empty</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-amount">$0.00</span>
+            </div>
+            <button class="btn btn-primary" onclick="proceedToCheckout()">Checkout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero-section">
+                <div class="hero-background">
+                    <div class="gradient-orb orb-1"></div>
+                    <div class="gradient-orb orb-2"></div>
+                </div>
+                <div class="hero-content">
+                    <h1 class="hero-title">Welcome to GroupHub</h1>
+                    <p class="hero-subtitle">Premium Professional Services & Innovative Solutions</p>
+                    <div class="hero-cta">
+                        <button class="btn btn-primary" onclick="navigateTo('services')">Explore Services</button>
+                        <button class="btn btn-secondary" onclick="navigateTo('store')">Shop Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <section class="features-section">
+                <h2>Why Choose GroupHub</h2>
+                <div class="features-grid">
+                    <div class="feature-card glass">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Lightning Fast</h3>
+                        <p>Rapid service delivery with cutting-edge technology</p>
+                    </div>
+                    <div class="feature-card glass">
+                        <div class="feature-icon">💎</div>
+                        <h3>Premium Quality</h3>
+                        <p>Excellence in every detail and deliverable</p>
+                    </div>
+                    <div class="feature-card glass">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Expert Team</h3>
+                        <p>Industry leaders with proven track records</p>
+                    </div>
+                    <div class="feature-card glass">
+                        <div class="feature-icon">🌐</div>
+                        <h3>Global Support</h3>
+                        <p>24/7 assistance across all time zones</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Services Page -->
+        <section id="services" class="page">
+            <div class="section-header">
+                <h1>Our Services</h1>
+                <p>Comprehensive solutions for modern businesses</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card glass">
+                    <div class="service-icon">📊</div>
+                    <h3>Business Strategy</h3>
+                    <p>Strategic consulting and market analysis for sustainable growth</p>
+                    <ul class="service-list">
+                        <li>Market Research</li>
+                        <li>Growth Planning</li>
+                        <li>Risk Analysis</li>
+                    </ul>
+                </div>
+
+                <div class="service-card glass">
+                    <div class="service-icon">💻</div>
+                    <h3>Web Development</h3>
+                    <p>Custom digital solutions and modern web applications</p>
+                    <ul class="service-list">
+                        <li>Full-Stack Development</li>
+                        <li>E-Commerce Solutions</li>
+                        <li>API Integration</li>
+                    </ul>
+                </div>
+
+                <div class="service-card glass">
+                    <div class="service-icon">🎨</div>
+                    <h3>Design & Branding</h3>
+                    <p>Creative design services that elevate your brand identity</p>
+                    <ul class="service-list">
+                        <li>Brand Identity</li>
+                        <li>UI/UX Design</li>
+                        <li>Visual Content</li>
+                    </ul>
+                </div>
+
+                <div class="service-card glass">
+                    <div class="service-icon">📱</div>
+                    <h3>Mobile Apps</h3>
+                    <p>Native and cross-platform mobile applications</p>
+                    <ul class="service-list">
+                        <li>iOS Development</li>
+                        <li>Android Development</li>
+                        <li>Cross-Platform Apps</li>
+                    </ul>
+                </div>
+
+                <div class="service-card glass">
+                    <div class="service-icon">🔐</div>
+                    <h3>Security & Compliance</h3>
+                    <p>Comprehensive security solutions and compliance management</p>
+                    <ul class="service-list">
+                        <li>Security Audits</li>
+                        <li>Data Protection</li>
+                        <li>Compliance</li>
+                    </ul>
+                </div>
+
+                <div class="service-card glass">
+                    <div class="service-icon">📈</div>
+                    <h3>Analytics & Insights</h3>
+                    <p>Data-driven insights for informed decision making</p>
+                    <ul class="service-list">
+                        <li>Performance Analytics</li>
+                        <li>Custom Reports</li>
+                        <li>Data Visualization</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Store Page -->
+        <section id="store" class="page">
+            <div class="section-header">
+                <h1>Premium Store</h1>
+                <p>Curated products and services for your success</p>
+            </div>
+
+            <div class="store-controls">
+                <input type="text" id="search-products" placeholder="Search products..." class="search-input">
+                <select id="category-filter" class="filter-select">
+                    <option value="">All Categories</option>
+                    <option value="software">Software</option>
+                    <option value="consulting">Consulting</option>
+                    <option value="templates">Templates</option>
+                    <option value="training">Training</option>
+                </select>
+            </div>
+
+            <div class="products-grid" id="products-container">
+                <!-- Products loaded by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Team Application Page -->
+        <section id="apply" class="page">
+            <div class="section-header">
+                <h1>Join Our Team</h1>
+                <p>Become part of our elite professional network</p>
+            </div>
+
+            <div class="form-wrapper">
+                <form id="application-form" class="application-form glass">
+                    <div class="form-group">
+                        <label for="user-id">User ID</label>
+                        <input type="text" id="user-id" name="userId" required placeholder="Enter your unique ID">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="full-name">Full Name</label>
+                            <input type="text" id="full-name" name="name" required placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="your@email.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="discord-id">Discord ID</label>
+                        <input type="text" id="discord-id" name="discordId" placeholder="Your Discord username">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reason">Why do you want to join?</label>
+                        <textarea id="reason" name="applicationReason" required placeholder="Tell us about your motivation..." rows="5"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experience">Experience & Skills</label>
+                        <textarea id="experience" name="experience" placeholder="Share your relevant experience..." rows="4"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Submit Application</button>
+                </form>
+
+                <div id="application-success" class="success-message glass" style="display: none;">
+                    <div class="success-icon">✓</div>
+                    <h3>Application Submitted!</h3>
+                    <p>Thank you for your interest. We'll review your application and get back to you soon.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about" class="page">
+            <div class="section-header">
+                <h1>About GroupHub</h1>
+                <p>Leading the future of professional services</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card glass">
+                    <h2>Our Mission</h2>
+                    <p>To empower businesses and individuals through innovative solutions, expert guidance, and unwavering commitment to excellence.</p>
+                </div>
+
+                <div class="about-card glass">
+                    <h2>Our Vision</h2>
+                    <p>To be the global leader in professional services, recognized for innovation, integrity, and impact.</p>
+                </div>
+            </div>
+
+            <div class="values-section">
+                <h2>Our Core Values</h2>
+                <div class="values-grid">
+                    <div class="value-item glass">
+                        <h3>Excellence</h3>
+                        <p>We pursue perfection in every endeavor</p>
+                    </div>
+                    <div class="value-item glass">
+                        <h3>Integrity</h3>
+                        <p>We conduct business with honesty and transparency</p>
+                    </div>
+                    <div class="value-item glass">
+                        <h3>Innovation</h3>
+                        <p>We embrace cutting-edge solutions and ideas</p>
+                    </div>
+                    <div class="value-item glass">
+                        <h3>Collaboration</h3>
+                        <p>We achieve more together than alone</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-section glass">
+                <h2>Get In Touch</h2>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <h4>📧 Email</h4>
+                        <p>info@grouphub.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📞 Phone</h4>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📍 Address</h4>
+                        <p>123 Business Street, Tech City</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>🕐 Hours</h4>
+                        <p>Mon-Fri, 9:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="admin" class="page">
+            <div id="admin-login" class="admin-login-container">
+                <div class="login-card glass">
+                    <h2>Admin Portal</h2>
+                    <p>Secure access to management tools</p>
+                    <input type="password" id="admin-password" placeholder="Enter admin password" class="form-input">
+                    <button class="btn btn-primary" onclick="loginAdmin()">Access Dashboard</button>
+                </div>
+            </div>
+
+            <div id="admin-panel" class="admin-panel" style="display: none;">
+                <div class="admin-header">
+                    <h1>Admin Dashboard</h1>
+                    <button class="btn btn-outline" onclick="logoutAdmin()">Logout</button>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="admin-tab active" onclick="switchAdminTab('applications')">Applications</button>
+                    <button class="admin-tab" onclick="switchAdminTab('orders')">Orders</button>
+                    <button class="admin-tab" onclick="switchAdminTab('products')">Products</button>
+                    <button class="admin-tab" onclick="switchAdminTab('settings')">Settings</button>
+                </div>
+
+                <div class="admin-content">
+                    <div id="applications-tab" class="admin-tab-content active">
+                        <h2>Team Applications</h2>
+                        <div class="applications-list" id="applications-list"></div>
+                    </div>
+
+                    <div id="orders-tab" class="admin-tab-content">
+                        <h2>Orders</h2>
+                        <div class="orders-list" id="orders-list"></div>
+                    </div>
+
+                    <div id="products-tab" class="admin-tab-content">
+                        <h2>Manage Products</h2>
+                        <button class="btn btn-primary" onclick="showAddProductForm()">+ Add Product</button>
+                        <form id="product-form" class="add-product-form glass" style="display: none;">
+                            <input type="text" placeholder="Product Name" id="product-name" required>
+                            <textarea placeholder="Description" id="product-description" required></textarea>
+                            <input type="number" placeholder="Price ($)" id="product-price" step="0.01" required>
+                            <input type="text" placeholder="Category" id="product-category" required>
+                            <input type="number" placeholder="Stock" id="product-stock" required>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Add Product</button>
+                                <button type="button" class="btn btn-outline" onclick="hideAddProductForm()">Cancel</button>
+                            </div>
+                        </form>
+                        <div class="products-list" id="products-list"></div>
+                    </div>
+
+                    <div id="settings-tab" class="admin-tab-content">
+                        <h2>Admin Settings</h2>
+                        <div class="settings-grid">
+                            <div class="settings-card glass">
+                                <h3>Discord Webhook</h3>
+                                <input type="text" id="discord-webhook" placeholder="https://discord.com/api/webhooks/..." class="form-input">
+                                <button class="btn btn-primary" onclick="saveDiscordWebhook()">Save Webhook</button>
+                            </div>
+                            <div class="settings-card glass">
+                                <h3>Change Password</h3>
+                                <input type="password" id="new-admin-password" placeholder="New admin password" class="form-input">
+                                <button class="btn btn-primary" onclick="changeAdminPassword()">Update Password</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>GroupHub</h4>
+                <p>Premium professional services for modern businesses</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home" onclick="navigateTo('home')">Home</a></li>
+                    <li><a href="#services" onclick="navigateTo('services')">Services</a></li>
+                    <li><a href="#store" onclick="navigateTo('store')">Store</a></li>
+                    <li><a href="#apply" onclick="navigateTo('apply')">Apply</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul>
+                    <li>Email: info@grouphub.com</li>
+                    <li>Phone: +1 (555) 123-4567</li>
+                    <li>Address: 123 Business Street</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Discord</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 GroupHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal glass">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCheckout()">✕</button>
+            <h2>Complete Your Order</h2>
+
+            <div class="checkout-section">
+                <h3>Billing Information</h3>
+                <form id="checkout-form" class="checkout-form">
+                    <input type="text" placeholder="Full Name" id="checkout-name" required>
+                    <input type="email" placeholder="Email" id="checkout-email" required>
+                    <input type="text" placeholder="Address" id="checkout-address" required>
+                    <div class="form-row">
+                        <input type="text" placeholder="City" id="checkout-city" required>
+                        <input type="text" placeholder="ZIP Code" id="checkout-zip" required>
+                    </div>
+                </form>
+            </div>
+
+            <div class="checkout-section">
+                <h3>Payment Method</h3>
+                <div class="payment-options">
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="paypal" checked>
+                        <span>PayPal</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="credit-card">
+                        <span>Credit Card</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="bank-transfer">
+                        <span>Bank Transfer</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="checkout-section">
+                <h3>Order Summary</h3>
+                <div class="summary-item">
+                    <span>Subtotal:</span>
+                    <span id="checkout-subtotal">$0.00</span>
+                </div>
+                <div class="summary-item">
+                    <span>Tax (10%):</span>
+                    <span id="checkout-tax">$0.00</span>
+                </div>
+                <div class="summary-item total">
+                    <span>Total:</span>
+                    <span id="checkout-total">$0.00</span>
+                </div>
+            </div>
+
+            <div class="checkout-actions">
+                <button class="btn btn-primary" onclick="completePayment()">Complete Payment</button>
+                <button class="btn btn-outline" onclick="closeCheckout()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Detail Modal -->
+    <div id="application-modal" class="modal glass">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeApplicationModal()">✕</button>
+            <div id="application-detail"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
